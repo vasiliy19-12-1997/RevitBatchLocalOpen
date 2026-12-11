@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Assembly>RevitBatchLiveSyncClose.dll</Assembly>
+    <AddInId>97B0AB2C-83E2-4F86-9F06-7CB68E8194F5</AddInId>
+    <FullClassName>RevitBatchLocalOpen.BatchSyncCommand</FullClassName>
+    <AvailabilityClassName>RevitBatchLocalOpen.BatchOpenAvailability</AvailabilityClassName>
+    <Text>Пакетно синхронизировать — открытые модели</Text>
+    <VendorId>BIMT</VendorId>
+  </AddIn>
+  <AddIn Type="Command">
+    <Assembly>RevitBatchLiveSyncClose.dll</Assembly>
+    <AddInId>21BD1978-F237-4662-8A78-C6072FC672E7</AddInId>
+    <FullClassName>RevitBatchLocalOpen.BatchCompactSyncCommand</FullClassName>
+    <AvailabilityClassName>RevitBatchLocalOpen.BatchOpenAvailability</AvailabilityClassName>
+    <Text>Пакетно сжать и синхронизировать — открытые модели</Text>
+    <VendorId>BIMT</VendorId>
+  </AddIn>
+</RevitAddIns>

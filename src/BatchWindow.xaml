@@ -1,0 +1,60 @@
+<Window x:Class="RevitBatchLocalOpen.BatchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Пакетное открытие моделей" Width="740" Height="580"
+        MinWidth="500" MinHeight="420" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,8">
+            <TextBlock x:Name="SourceHeading" Text="Модели и папки для открытия" FontWeight="SemiBold" />
+            <TextBlock Text="Добавьте их кнопками ниже или вставьте пути, по одному на строку."
+                       TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+        <TextBox x:Name="ModelPaths" Grid.Row="1" AcceptsReturn="True" TextWrapping="NoWrap"
+                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Padding="8"
+                 AutomationProperties.Name="Пути к моделям или папкам" />
+        <WrapPanel x:Name="SourceButtons" Grid.Row="2" Margin="0,8,0,6">
+            <Button Content="Файлы RVT…" Margin="0,0,8,6" Padding="12,5" Click="BrowseFiles" />
+            <Button Content="Папка Windows…" Margin="0,0,8,6" Padding="12,5" Click="BrowseSourceFolder" />
+            <Button Content="Сеть Revit Server…" Margin="0,0,8,6" Padding="12,5" Click="BrowseServer" />
+            <Button Content="Штатное окно Revit…" Margin="0,0,0,6" Padding="12,5" Click="BrowseNativeRevit"
+                    ToolTip="Добавить одну модель через диалог Revit, в том числе с Revit Server" />
+        </WrapPanel>
+        <StackPanel x:Name="OpenSettings" Grid.Row="3">
+            <TextBlock Text="Папка для новых локальных копий" FontWeight="SemiBold" />
+            <DockPanel x:Name="LocalFolderControls" Margin="0,5,0,0">
+                <Button DockPanel.Dock="Right" Content="Выбрать папку…" Margin="8,0,0,0" Padding="12,4" Click="BrowseLocalFolder" />
+                <TextBox x:Name="LocalFolder" Padding="6" AutomationProperties.Name="Папка для новых локальных копий" />
+            </DockPanel>
+            <TextBlock Text="Рабочие наборы совместных моделей" FontWeight="SemiBold" Margin="0,12,0,0" />
+            <ComboBox x:Name="WorksetOptions" Margin="0,5,0,0" Padding="6,4"
+                      HorizontalAlignment="Left" MinWidth="240"
+                      DisplayMemberPath="Value" SelectedValuePath="Key"
+                      AutomationProperties.Name="Рабочие наборы совместных моделей" />
+            <CheckBox x:Name="AuditModels" Content="Открыть с проверкой" Margin="0,12,0,0" IsChecked="False"
+                      ToolTip="Revit проверяет модель на повреждения и может их исправить. Открытие может занять больше времени." />
+            <CheckBox x:Name="TransmittedCopies" Margin="0,8,0,0" IsChecked="False"
+                      ToolTip="Отсоединённые копии сохраняют рабочие наборы и открываются без связи с исходным центром.">
+                <TextBlock Text="Открывать переданные RVT отдельными копиями без синхронизации" TextWrapping="Wrap" />
+            </CheckBox>
+        </StackPanel>
+        <CheckBox x:Name="ProjectInfoOwners" Grid.Row="3" Margin="0,6,0,0" IsChecked="False" Visibility="Collapsed"
+                  ToolTip="Для сведений о проекте Revit читает документ в фоне без вкладки. Рабочие наборы доступны из закрытого файла.">
+            <TextBlock Text="Проверять «Сведения о проекте» с фоновым открытием" TextWrapping="Wrap" />
+        </CheckBox>
+        <ScrollViewer Grid.Row="4" Margin="0,10,0,0" MaxHeight="84" VerticalScrollBarVisibility="Auto">
+            <TextBlock x:Name="Status" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        </ScrollViewer>
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button x:Name="StartButton" Content="Открыть модели" Padding="14,6" Click="Start" />
+            <Button Content="Отмена" IsCancel="True" Padding="14,6" Margin="8,0,0,0" />
+        </StackPanel>
+    </Grid>
+</Window>

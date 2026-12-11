@@ -1,0 +1,38 @@
+<Window x:Class="RevitBatchLocalOpen.ServerBrowserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Сеть Revit Server" Width="730" Height="480" MinWidth="520" MinHeight="360"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,10">
+            <Button x:Name="UpButton" DockPanel.Dock="Left" Content="Вверх" Padding="12,5" Margin="0,0,8,0" Click="GoUp" />
+            <TextBox x:Name="CurrentAddress" IsReadOnly="True" Padding="6,4"
+                     AutomationProperties.Name="Текущая папка Revit Server" />
+        </DockPanel>
+        <ListView x:Name="Entries" Grid.Row="1" SelectionMode="Extended"
+                  SelectionChanged="SelectionChanged" MouseDoubleClick="EntryDoubleClick" KeyDown="EntryKeyDown"
+                  AutomationProperties.Name="Серверы, папки и модели">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Имя" Width="390" DisplayMemberBinding="{Binding Name}" />
+                    <GridViewColumn Header="Тип" Width="100" DisplayMemberBinding="{Binding Type}" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <TextBlock x:Name="Status" Grid.Row="2" TextWrapping="Wrap" Margin="0,8,0,0"
+                   AutomationProperties.LiveSetting="Polite" />
+        <WrapPanel Grid.Row="3" Margin="0,10,0,0" HorizontalAlignment="Right">
+            <Button x:Name="AddModelsButton" Content="Добавить выбранные RVT" Click="AddModels"
+                    Margin="0,0,8,4" Padding="12,6" />
+            <Button x:Name="AddFolderButton" Content="Добавить все RVT в папке" Click="AddFolder"
+                    Margin="0,0,8,4" Padding="12,6" />
+            <Button Content="Отмена" IsCancel="True" Margin="0,0,0,4" Padding="12,6" />
+        </WrapPanel>
+    </Grid>
+</Window>

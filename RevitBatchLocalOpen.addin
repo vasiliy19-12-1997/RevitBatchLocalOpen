@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Assembly>RevitBatchLocalOpen.dll</Assembly>
+    <AddInId>417303CA-8233-4549-9AD3-0D834B59DE40</AddInId>
+    <FullClassName>RevitBatchLocalOpen.BatchOpenCommand</FullClassName>
+    <AvailabilityClassName>RevitBatchLocalOpen.BatchOpenAvailability</AvailabilityClassName>
+    <Text>Пакетное открытие моделей</Text>
+    <Description>Открывает RVT и новые рабочие локальные копии центральных моделей с выбранным режимом рабочих наборов.</Description>
+    <VendorId>BIMT</VendorId>
+  </AddIn>
+  <AddIn Type="Command">
+    <Assembly>RevitBatchLocalOpen.dll</Assembly>
+    <AddInId>CB818B4D-9F64-4FC2-86EA-56C4B3E15644</AddInId>
+    <FullClassName>RevitBatchLocalOpen.BatchSyncCommand</FullClassName>
+    <AvailabilityClassName>RevitBatchLocalOpen.BatchOpenAvailability</AvailabilityClassName>
+    <Text>Пакетно синхронизировать</Text>
+    <Description>Синхронизирует выбранные рабочие локальные копии и освобождает владение текущего пользователя.</Description>
+    <VendorId>BIMT</VendorId>
+  </AddIn>
+  <AddIn Type="Command">
+    <Assembly>RevitBatchLocalOpen.dll</Assembly>
+    <AddInId>9C27C732-7F11-46EB-B590-661FF48B8638</AddInId>
+    <FullClassName>RevitBatchLocalOpen.BatchCompactSyncCommand</FullClassName>
+    <AvailabilityClassName>RevitBatchLocalOpen.BatchOpenAvailability</AvailabilityClassName>
+    <Text>Пакетно сжать и синхронизировать</Text>
+    <Description>Синхронизирует выбранные рабочие локальные копии со сжатием центральных моделей и освобождением владения.</Description>
+    <VendorId>BIMT</VendorId>
+  </AddIn>
+  <AddIn Type="Command">
+    <Assembly>RevitBatchLocalOpen.dll</Assembly>
+    <AddInId>08EAC311-93A3-42D8-87DA-BCBEF87315F1</AddInId>
+    <FullClassName>RevitBatchLocalOpen.BatchOwnershipCommand</FullClassName>
+    <AvailabilityClassName>RevitBatchLocalOpen.BatchOpenAvailability</AvailabilityClassName>
+    <Text>Владельцы рабочих наборов и сведений о проекте</Text>
+    <Description>Показывает владельцев пользовательских рабочих наборов и элемента «Сведения о проекте».</Description>
+    <VendorId>BIMT</VendorId>
+  </AddIn>
+  <AddIn Type="Command">
+    <Assembly>RevitBatchLocalOpen.dll</Assembly>
+    <AddInId>DB4227E9-DA6F-4F19-8342-8E0CD34BC4FE</AddInId>
+    <FullClassName>RevitBatchLocalOpen.BatchRenameSitesCommand</FullClassName>
+    <AvailabilityClassName>RevitBatchLocalOpen.BatchOpenAvailability</AvailabilityClassName>
+    <Text>Пакетно переименовать площадки</Text>
+    <Description>Переименовывает выбранную площадку в каждой открытой модели.</Description>
+    <VendorId>BIMT</VendorId>
+  </AddIn>
+  <AddIn Type="Command">
+    <Assembly>RevitBatchLocalOpen.dll</Assembly>
+    <AddInId>7DD52D27-9CF1-4889-A9A9-AFBF9319EA2E</AddInId>
+    <FullClassName>RevitBatchLocalOpen.BatchSaveCentralCommand</FullClassName>
+    <AvailabilityClassName>RevitBatchLocalOpen.BatchOpenAvailability</AvailabilityClassName>
+    <Text>Пакетно сохранить как хранилища</Text>
+    <Description>Сохраняет открытые отсоединённые модели как новые хранилища с выбранными параметрами.</Description>
+    <VendorId>BIMT</VendorId>
+  </AddIn>
+  <AddIn Type="Application">
+    <Assembly>RevitBatchLocalOpen.dll</Assembly>
+    <AddInId>896AC4CF-86D1-43A2-BD0D-D95A2A710A64</AddInId>
+    <FullClassName>RevitBatchLocalOpen.BatchModelSession</FullClassName>
+    <Name>RevitBatchLocalOpen Model Session</Name>
+    <VendorId>BIMT</VendorId>
+  </AddIn>
+</RevitAddIns>
